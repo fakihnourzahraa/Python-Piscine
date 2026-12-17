@@ -1,4 +1,6 @@
 import sys
+
+
 def main(args, l):
     if l == 1:
         print("What is the text to count?")
