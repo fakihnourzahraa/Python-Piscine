@@ -16,18 +16,18 @@ def main(args, len):
     spaces = 0
     digits = 0
     for c in args:
-        if chars(c):
+        if str.isspace(c) or ' ' <= c <= '~':
             chars += 1
-        if upper(c):
+        if str.isupper(c):
             upper += 1
-        if lower(c):
+        if str.islower(c):
             lower += 1
-        if digits(c):
+        if str.isdigit(c):
             digits += 1
-        if spaces(c):
+        if str.isspace(c):
             spaces += 1
-        if punc(c):
-            punc += 1
+        if '!' <= c <= '/' or ':' <= c <= '@' or '[' <= c <= '' or '{' <= c <= '~':
+            punc +=1
     print(f"The text contains {chars} characters:")
     print(upper, "upper letters")
     print(lower, "lower letters")
