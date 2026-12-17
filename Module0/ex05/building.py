@@ -1,7 +1,7 @@
 import sys
 def main(args, l):
     if l == 1:
-        args = input("What is the text to count?")
+        args = input("What is the text to count?\n")
     else:
         args = args[1]
     chars = 0
