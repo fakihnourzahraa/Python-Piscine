@@ -1,8 +1,10 @@
 import sys
 
 
-def main(args, l):
-    if l == 1:
+def main(args, len):
+    """This function takes the arguments and counts each variable
+    (characters integers etc) and prints them"""
+    if len == 1:
         print("What is the text to count?")
         args = sys.stdin.readline()
     else:
@@ -14,18 +16,18 @@ def main(args, l):
     spaces = 0
     digits = 0
     for c in args:
-        if ' ' <= c <= '~':
-            chars +=1
-        if 'A' <= c <= 'Z':
-            upper +=1
-        if 'a' <= c <= 'z':
-            lower +=1
-        if '0' <= c <= '9':
-            digits +=1
-        if c == ' ' or '\t' <= c <= '\r':
-            spaces +=1
-        if '!' <= c <= '/' or ':' <= c <= '@' or '[' <= c <= '' or '{' <= c <= '~':
-            punc +=1
+        if chars(c):
+            chars += 1
+        if upper(c):
+            upper += 1
+        if lower(c):
+            lower += 1
+        if digits(c):
+            digits += 1
+        if spaces(c):
+            spaces += 1
+        if punc(c):
+            punc += 1
     print(f"The text contains {chars} characters:")
     print(upper, "upper letters")
     print(lower, "lower letters")
